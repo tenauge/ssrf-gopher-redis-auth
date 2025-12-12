@@ -1,33 +1,56 @@
-# gopher-redis-auth
-This tool generates gopher link for exploiting SSRF and gaining RCE in redis with password.
+# ssrf-gopher-redis-auth
+## 一、介绍
 
-redis生成gopher利用代码的脚本，包括认证和非认证功能，
-主要是在原始代码Gopherus里redis模块的基础上增加authPrePayload用于认证。
+代码源自 [gopher-redis-auth](https://github.com/LS95/gopher-redis-auth)，加入了一些提示，增加了一个 SSH 公钥利用的功能，脚本可以使用 py3 运行。
 
-## 示例
+没什么用的利用：
 
-redis.conf 设置密码为123123  
+- Redis 新版本很难绕开安全模式，甚至无法再配置中关闭安全模式。
+- 要确定目录路径存在，并且对 Redis 运行用户有可写权限。
+- 即使写入了文件，也可能没有执行权限。
 
-![设置密码](pass.png)
+## 二、运行截图
 
+### 2.1 反弹 Shell 利用
 
+- 反弹 Shell Payload 生成：
 
-生成shell  
+  ![image-20251212230625232](./笔记图片/image-20251212230625232.png)
 
-![生成](generateShell.png)
+- 网站 SSRF 漏洞利用（记得将 Payload 再进行 URL 编码）：
 
+  ![image-20251212230754923](./笔记图片/image-20251212230754923.png)
 
-curl -v  "contens"  
+- 验证：
 
-![利用](exp.png)
+  ![image-20251212230910481](./笔记图片/image-20251212230910481.png)
 
-查看shell  
+### 2.2 WebShell 利用
 
-![生成](view.png)
+- WebShell Payload 生成：
 
-## 参考
-[Gopherus](https://github.com/tarunkant/Gopherus)  
+  ![image-20251212231208875](./笔记图片/image-20251212231208875.png)
 
-[浅析SSRF认证攻击Redis](https://www.anquanke.com/post/id/181599)
+- 网站 SSRF 漏洞利用（记得将 Payload 再进行 URL 编码）：
 
+  ![image-20251212231305972](./笔记图片/image-20251212231305972.png)
 
+- 验证：
+
+  ![image-20251212231541528](./笔记图片/image-20251212231541528.png)
+
+### 2.3 SSH 公钥利用
+
+- Payload 生成：
+
+  ![image-20251212231803259](./笔记图片/image-20251212231803259.png)
+
+- 网站 SSRF 漏洞利用（记得将 Payload 再进行 URL 编码）：
+
+  ![image-20251212231851654](./笔记图片/image-20251212231851654.png)
+
+- 验证：
+
+  ![image-20251212233347001](./笔记图片/image-20251212233347001.png)
+
+  ![image-20251212233416664](./笔记图片/image-20251212233416664.png)
